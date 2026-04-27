@@ -1,0 +1,362 @@
+/* static/css/styles.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ========================================= */
+/* 1. VARIABLES & ROOT SETUP                */
+/* ========================================= */
+:root {
+    --primary-gradient: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    --accent-color: #00b894;
+    --danger-color: #ff7675;
+    --text-dark: #2d3436;
+    --text-light: #636e72;
+    --bg-color: #e0e5ec; /* Darker background for high contrast */
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+body {
+    background: var(--bg-color);
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+/* ========================================= */
+/* 2. NAVIGATION BAR                        */
+/* ========================================= */
+.navbar {
+    background: var(--primary-gradient);
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+    padding: 1rem 0;
+    backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff !important;
+}
+
+.nav-link {
+    color: rgba(255,255,255,0.9) !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    padding: 8px 15px !important;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+}
+
+/* ========================================= */
+/* 3. CARDS & GENERAL LAYOUT                */
+/* ========================================= */
+.card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-weight: 600;
+    color: var(--text-dark);
+    padding: 1.2rem 1.5rem;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Accent Borders for Cards */
+.card:has(.mood-emoji) {
+    border-top: 4px solid var(--accent-color);
+}
+
+.card:has(.chat-body) {
+    border-top: 4px solid #6c5ce7;
+}
+
+/* ========================================= */
+/* 4. BUTTONS                               */
+/* ========================================= */
+.btn {
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary, .btn-info-custom {
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+}
+
+.btn-primary:hover, .btn-info-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108, 92, 231, 0.6);
+    filter: brightness(1.1);
+}
+
+.btn-warning {
+    background: #ffeaa7;
+    color: var(--text-dark);
+}
+
+.btn-outline-danger {
+    border: 2px solid var(--danger-color);
+    color: var(--danger-color);
+    background: transparent;
+}
+
+.btn-outline-danger:hover {
+    background: var(--danger-color);
+    color: white;
+}
+
+/* ========================================= */
+/* 5. FORMS & INPUTS                        */
+/* ========================================= */
+.form-control {
+    border-radius: 12px;
+    border: 1px solid #dce1e8;
+    padding: 12px 15px;
+    transition: all 0.3s;
+    background: #ffffff;
+    color: var(--text-dark);
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+    border-color: #6c5ce7;
+    background: #fff;
+}
+
+.form-range::-webkit-slider-thumb {
+    background: var(--accent-color);
+    box-shadow: 0 0 0 4px rgba(0, 184, 148, 0.2);
+}
+
+.form-range::-webkit-slider-runnable-track {
+    background: rgba(0,0,0,0.05);
+    border-radius: 10px;
+}
+
+/* ========================================= */
+/* 6. DASHBOARD LAYOUT (SIDEBAR & JOURNAL)  */
+/* ========================================= */
+.sidebar-stretch .card {
+    margin-bottom: 1.5rem; /* Spacing between Mood and Journal cards */
+}
+
+.sidebar-stretch .card:last-child {
+    margin-bottom: 0;
+}
+
+.large-textarea {
+    min-height: 150px; /* Taller journal area */
+    resize: none;
+}
+
+.mood-emoji {
+    font-size: 4rem;
+    transition: all 0.3s ease;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* ========================================= */
+/* 7. CHAT INTERFACE (FIXED & SCROLLABLE)   */
+/* ========================================= */
+
+/* 1. Force the entire Chat Card to be a strict flex container with fixed height */
+.card.chat-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 600px !important;
+    max-height: 600px !important;
+    min-height: 600px !important;      /* Prevent browser from shrinking it */
+    width: 100% !important;
+    overflow: hidden !important;        /* Card itself NEVER scrolls */
+}
+
+/* Disable hover lift effect on the chat card so it doesn't mess with layout */
+.card.chat-wrapper:hover {
+    transform: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* 2. Lock the Header at the top */
+.card.chat-wrapper .card-header {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+}
+
+/* 3. Lock the Footer (Input Area) at the bottom */
+.card.chat-wrapper .card-footer {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 1rem 1.25rem;
+}
+
+/* 4. The Magic: Force the Body to fill space and scroll */
+.card.chat-wrapper .card-body {
+    flex: 1 1 0% !important;           /* Grow into remaining space */
+    overflow-y: auto !important;       /* Scroll ONLY here */
+    overflow-x: hidden !important;
+    min-height: 0 !important;          /* Allows flexbox to shrink */
+    max-height: none !important;       /* Let flex handle the height */
+    height: 0 !important;              /* Force zero inherent height (the real fix) */
+    background-color: #f8f9fa;
+    padding: 20px;
+    margin: 0;
+    border-radius: 0;                  /* No rounding inside the card shell */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    scrollbar-gutter: stable;          /* Prevents layout shift when scrollbar appears */
+}
+
+/* 5. Inner message container alignment */
+.card.chat-wrapper .card-body .chat-body,
+.card.chat-wrapper .card-body #chat-messages {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* 6. Message Bubbles */
+.message-bubble {
+    padding: 12px 18px;
+    border-radius: 18px;
+    margin-bottom: 12px;
+    max-width: 75%;
+    width: fit-content;                /* Don't stretch full width */
+    font-size: 0.95rem;
+    line-height: 1.5;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    animation: fadeIn 0.3s ease;
+    word-wrap: break-word;
+    overflow-wrap: break-word;         /* Prevent long words from breaking layout */
+}
+
+.user-msg {
+    background: var(--primary-gradient);
+    color: white;
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;              /* Push user messages to right */
+}
+
+.ai-msg {
+    background: #ffffff;
+    color: var(--text-dark);
+    border: 1px solid #eee;
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;            /* Push AI messages to left */
+}
+
+/* 7. Chat Input Styling */
+.card.chat-wrapper .card-footer .input-group {
+    flex-shrink: 0;
+}
+
+.card.chat-wrapper .card-footer .form-control {
+    border-radius: 12px 0 0 12px;
+    height: 3rem;
+    padding: 0.5rem 1rem;
+}
+
+.card.chat-wrapper .card-footer .btn {
+    border-radius: 0 12px 12px 0;
+    height: 3rem;
+    padding: 0 1.25rem;
+}
+
+/* ========================================= */
+/* 8. AUTH PAGES (LOGIN/SIGNUP)             */
+/* ========================================= */
+.auth-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.auth-card .form-floating > label {
+    padding-left: 2.5rem;
+}
+
+.auth-card .form-floating > .form-control {
+    padding-left: 2.5rem;
+}
+
+.auth-card .form-control {
+    height: 3.5rem;
+}
+
+/* ========================================= */
+/* 9. COMPONENTS & UTILITIES                */
+/* ========================================= */
+
+/* Toast Notification */
+.toast-notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #333;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 1050;
+}
+
+.toast-notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+}
+::-webkit-scrollbar-thumb {
+    background: #a29bfe; 
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #6c5ce7; 
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

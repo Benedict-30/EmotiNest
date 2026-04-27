@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-5">
+        <div class="auth-card text-center">
+            <!-- Header Icon -->
+            <div class="mb-4">
+                <div class="display-3 text-primary">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <h2 class="mt-2 fw-bold">Welcome Back</h2>
+                <p class="text-muted">Login to continue to EmotiNest</p>
+            </div>
+
+            <!-- Login Form -->
+            <form method="post">
+                {% csrf_token %}
+                
+                <!-- Error Messages -->
+                {% if form.errors %}
+                    <div class="alert alert-danger p-2 small">
+                        Invalid username or password.
+                    </div>
+                {% endif %}
+
+                <!-- Username Input with Icon -->
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="id_username" name="username" placeholder="Username" required>
+                    <label for="id_username"><i class="bi bi-person me-2"></i>Username</label>
+                </div>
+
+                <!-- Password Input with Icon -->
+                <div class="form-floating mb-3">
+                    <input type="password" class="form-control" id="id_password" name="password" placeholder="Password" required>
+                    <label for="id_password"><i class="bi bi-lock me-2"></i>Password</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 btn-lg fw-bold shadow-sm">
+                    Login <i class="bi bi-arrow-right-circle ms-2"></i>
+                </button>
+            </form>
+
+            <div class="mt-4">
+                <p class="mb-0 text-muted">
+                    Don't have an account? 
+                    <a href="{% url 'signup' %}" class="text-primary fw-bold text-decoration-none">Sign Up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,153 @@
+/* static/css/styles.css */
+
+:root {
+    --primary-color: #6c5ce7;      /* Soft Purple */
+    --secondary-color: #a29bfe;    /* Lighter Purple */
+    --accent-color: #00b894;       /* Teal for success/mood */
+    --bg-color: #f5f6fa;           /* Light Grey Background */
+    --chat-bg: #ffffff;            /* White */
+    --text-color: #2d3436;         /* Dark Grey Text */
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+}
+
+/* --- Navbar --- */
+.navbar {
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+/* --- Cards --- */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card-header {
+    border-radius: 15px 15px 0 0 !important;
+    font-weight: 600;
+    border-bottom: none;
+}
+
+/* Custom Header Colors */
+.bg-info { background-color: var(--accent-color) !important; }
+.bg-warning { background-color: #fdcb6e !important; color: var(--text-color) !important; }
+.bg-secondary { background-color: var(--primary-color) !important; }
+
+/* --- Mood Slider --- */
+.form-range::-webkit-slider-thumb {
+    background-color: var(--accent-color);
+}
+
+.mood-display {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+/* --- Chat Interface --- */
+.chat-body {
+    background-color: #f0f3f7; /* Slightly darker than page bg */
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.message-bubble {
+    padding: 12px 18px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    max-width: 75%;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* User Message (Right aligned, Purple) */
+.user-msg {
+    background-color: var(--primary-color);
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 5px;
+}
+
+/* AI Message (Left aligned, White) */
+.ai-msg {
+    background-color: white;
+    color: var(--text-color);
+    border-bottom-left-radius: 5px;
+}
+
+/* --- Lists --- */
+.list-group-item {
+    border: none;
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s;
+}
+
+.list-group-item:last-child {
+    border-bottom: none;
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #5a4ec4;
+    border-color: #5a4ec4;
+}
+
+.btn-info {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+}
+
+.btn-info:hover {
+    background-color: #00a383;
+    color: white;
+}
+
+/* --- Inputs --- */
+.form-control, .form-range {
+    border-radius: 10px;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(108, 92, 231, 0.25);
+    border-color: var(--secondary-color);
+}
+
+/* --- Authentication Pages --- */
+.auth-card {
+    max-width: 400px;
+    margin: 0 auto;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.auth-card input {
+    margin-bottom: 1rem;
+}
